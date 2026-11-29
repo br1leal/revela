@@ -6,16 +6,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Revela a Oito!">
+<meta name="apple-mobile-web-app-title" content="Entrelinhas">
 <meta name="theme-color" content="#120C22" id="meta-theme">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='.36' cy='.3' r='.8'><stop offset='0' stop-color='%23575070'/><stop offset='.42' stop-color='%23181424'/><stop offset='1' stop-color='%23000'/></radialGradient></defs><circle cx='32' cy='32' r='30' fill='url(%23g)'/><circle cx='32' cy='29.5' r='14.5' fill='%23fff'/><g fill='none' stroke='%23120C22' stroke-width='3.4'><circle cx='32' cy='24.4' r='4.2'/><circle cx='32' cy='33.9' r='5.3'/></g><ellipse cx='21' cy='14' rx='7' ry='3.4' fill='%23fff' opacity='.28' transform='rotate(-32 21 14)'/></svg>">
-<title>Revela a Oito! · palavra por palavra</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23120C22'/><rect x='12' y='16' width='40' height='7' rx='3.5' fill='%23B9A8FF'/><rect x='12' y='28.5' width='14' height='7' rx='3.5' fill='%23B9A8FF'/><rect x='30' y='28.5' width='22' height='7' rx='3.5' fill='%23FF4F9A'/><rect x='12' y='41' width='28' height='7' rx='3.5' fill='%23B9A8FF'/></svg>">
+<title>Entrelinhas · a pergunta aparece palavra por palavra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   Revela a Oito! — "telão de auditório"
+   Entrelinhas (antes "Revela a Oito!") — "telão de auditório"
    O telão (quadro de palavras) é a peça central. Tudo em volta
    é bancada: discreto, alinhado ao telão, sem competir com ele.
    ========================================================= */
@@ -569,9 +569,9 @@ p{text-wrap:pretty}
    ========================================================= */
 .tile .no.no8{display:block;font-size:1em;width:1.15em;height:1.15em}
 .tile .no8 svg{display:block;width:100%;height:100%}
-.tile.eight.locked{cursor:not-allowed;opacity:.55}
-.tile.eight.locked::after{content:"";position:absolute;right:-.28em;top:-.28em;width:.78em;height:.78em;border-radius:50%;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='5' y='9' width='10' height='7.5' rx='1.6' fill='%235F5585'/%3E%3Cpath d='M7 9V7a3 3 0 0 1 6 0v2' fill='none' stroke='%235F5585' stroke-width='1.8'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 0 0 1.5px var(--line-2)}
-.tile.eight.unlock{animation:unlock .7s cubic-bezier(.645,.045,.355,1)}
+.tile.eight.locked,.tile.key.locked{cursor:not-allowed;opacity:.55}
+.tile.eight.locked::after,.tile.key.locked::after{content:"";position:absolute;right:-.28em;top:-.28em;width:.78em;height:.78em;border-radius:50%;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='5' y='9' width='10' height='7.5' rx='1.6' fill='%235F5585'/%3E%3Cpath d='M7 9V7a3 3 0 0 1 6 0v2' fill='none' stroke='%235F5585' stroke-width='1.8'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 0 0 1.5px var(--line-2)}
+.tile.eight.unlock,.tile.key.unlock{animation:unlock .7s cubic-bezier(.645,.045,.355,1)}
 @keyframes unlock{50%{transform:scale(1.08)}}
 .tile.eight.revealed{box-shadow:inset 0 -.13em 0 var(--screen-ink)}
 .eight-flash{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);display:none;align-items:center;gap:14px;background:var(--surface);color:var(--ink);padding:14px 22px 14px 14px;border-radius:20px;box-shadow:var(--shadow-2),0 0 0 1px var(--line-2) inset;white-space:nowrap}
@@ -943,7 +943,7 @@ body.in-game .theme-fab{display:none}
 
   <div class="home-hero">
     <div class="home-copy">
-      <h1 class="wordmark" aria-label="Revela a Oito!"><span>Revela</span><span>a Oito<i>!</i></span></h1>
+      <h1 class="wordmark" aria-label="Entrelinhas"><span>Entre</span><span>linhas<i>…</i></span></h1>
       <p class="lede">A pergunta começa escondida. Peça uma palavra pelo número e responda antes de todo mundo: quanto menos você abrir, mais ponto leva.</p>
       <div class="home-cta">
         <button class="btn btn-primary btn-lg" id="go-setup">Montar partida</button>
@@ -959,7 +959,7 @@ body.in-game .theme-fab{display:none}
   </div>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>Peça uma palavra</h3><p>Na sua vez, escolha um número. A palavra aparece para todo mundo.</p></div>
-    <div class="step"><span class="n">2</span><h3>Responda ou passe</h3><p>Você tem um minuto para escrever. Acento e pequenos erros não contam.</p></div>
+    <div class="step"><span class="n">2</span><h3>Responda ou passe</h3><p>Você tem 40 segundos para escrever. Acento e pequenos erros não contam; errar custa 3 pontos.</p></div>
     <div class="step"><span class="n">3</span><h3>Leve os pontos</h3><p>Cada palavra ainda escondida vale 1 ponto. Cada jogador tem uma dica na partida.</p></div>
   </div>
 </section>
@@ -1236,6 +1236,7 @@ body.in-game .theme-fab{display:none}
     <div><span class="hi">🎯</span><b>Como pontuar</b><p>Quem acerta leva 1 ponto por palavra que ainda estava escondida. Errar a resposta custa 3 pontos.</p></div>
     <div id="help-8"><span class="hi">🎱</span><b>A palavra 8</b><p>Só abre depois que todos jogarem uma vez. Quem abre e acerta ganha +8; se errar ou passar, perde 8 e os outros ganham 8.</p></div>
     <div id="help-fichas" hidden><span class="hi">🪙</span><b>Fichas (modo Rápido)</b><p>Cada jogador tem fichas para a partida toda. Depois de abrir sua palavra, gaste 1 ficha para abrir mais uma (só 1 por vez).</p></div>
+    <div><span class="hi">🔒</span><b>Palavras-chave</b><p>A última palavra e as que vêm antes de vírgula ficam trancadas até 1/3 da pergunta estar aberta.</p></div>
     <div><span class="hi">🙋</span><b>Eu sei!</b><p>Uma vez por partida, antes de quem está na vez responder: acertou leva metade dos pontos; errou perde 8.</p></div>
     <div><span class="hi">★</span><b>Pergunta de ouro</b><p>A última pergunta da partida vale o dobro.</p></div>
     <div><span class="hi">💡</span><b>Dica</b><p>Uma por jogador na partida, como na forca: escolha uma consoante (pediu, tem que escolher). Se a resposta tiver, ela aparece no lugar dela para todos; se não tiver, fica marcada em vermelho.</p></div>
@@ -2537,6 +2538,7 @@ function loadQuestion(){
   S.wordCount=S.tokens.filter(t=>t.word).length;
   { let c=0; S.eightIdx=(S.fast||!EIGHT_ON)?-1:S.tokens.findIndex(t=>t.word&&++c===8); }
   S.extra=false; S.fichaAt=null;
+  S.keys=keyIdx(); S.keyAt=Math.min(Math.ceil(S.wordCount*KEY_FRAC),S.wordCount-S.keys.size); S.keysOpen=S.keyAt<=0; S.keysJust=false;
   S.revealed=0; S.attempts=[]; S.retried=false; S.hintLetters=new Set(); S.hintTried=new Set(); S.hintPick=null; S.hintNew=null; $("hint-box").hidden=true;
   S.turnsTaken=0; S.eightBy=null; S.eightBonus=0; S.winPts=null; S.winTag="";
   closeO("o-result"); $("s-game").classList.remove("show-result");
@@ -2563,15 +2565,16 @@ function renderBoard(justIdx=-1, endAll=false){
     if(!t.word) return `<span class="punct">${esc(t.pre+t.post)}</span>`;
     wn++;
     const open=t.open||endAll;
-    const is8c=i===S.eightIdx, lk=is8c&&!(t.open||endAll)&&eightLocked();
-    const cls=["tile", open?"revealed":"hidden", (!open&&clickable&&!lk)?"clickable":"", is8c?"eight":"", lk?"locked":"", (is8c&&S.unlockNow&&!lk&&!open)?"unlock":"", i===justIdx?"just":"", (endAll&&!t.open)?"end-reveal":""].join(" ");
+    const kl=!endAll&&keyLocked(i), isKey=S.keys&&S.keys.has(i);
+    const is8c=i===S.eightIdx, lk=(is8c&&!(t.open||endAll)&&eightLocked())||kl;
+    const cls=["tile", open?"revealed":"hidden", (!open&&clickable&&!lk)?"clickable":"", is8c?"eight":"", isKey?"key":"", lk?"locked":"", (((is8c&&S.unlockNow)||(isKey&&S.keysJust))&&!lk&&!open)?"unlock":"", i===justIdx?"just":"", (endAll&&!t.open)?"end-reveal":""].join(" ");
     const is8=i===S.eightIdx, locked=is8&&!open&&eightLocked();
     const inner=open?esc(t.word):is8?`<span class="no no8" aria-hidden="true">${BALL8}</span><span class="bar"></span>`:`<span class="no">${wn}</span><span class="bar"></span>`;
-    const attrs=lk?`aria-label="Palavra 8. Abre depois que todos jogarem uma vez"`:(!open&&clickable)?`role="button" tabindex="0" data-i="${i}" aria-label="Revelar palavra ${wn}${is8?", a 8":""}"`:`aria-label="${open?esc(t.word):"Palavra escondida"}"`;
+    const attrs=kl?`data-lock="k" aria-label="Palavra ${wn}, palavra-chave trancada"`:lk?`aria-label="Palavra 8. Abre depois que todos jogarem uma vez"`:(!open&&clickable)?`role="button" tabindex="0" data-i="${i}" aria-label="Revelar palavra ${wn}${is8?", a 8":""}"`:`aria-label="${open?esc(t.word):"Palavra escondida"}"`;
     return `<span class="word">${t.pre?`<span class="punct">${esc(t.pre)}</span>`:""}<span class="${cls}" ${attrs}>${inner}</span>${t.post?`<span class="punct">${esc(t.post)}</span>`:""}</span>`;
   }).join("");
-  S.unlockNow=false;
-  $("board").querySelectorAll(".tile.locked").forEach(el=>el.onclick=()=>{ sfx.click(); toast("A 8 abre depois que todos jogarem uma vez"); });
+  S.unlockNow=false; S.keysJust=false;
+  $("board").querySelectorAll(".tile.locked").forEach(el=>el.onclick=()=>{ sfx.click(); toast(el.dataset.lock==="k"?keyMsg():"A 8 abre depois que todos jogarem uma vez"); });
   $("board").querySelectorAll("[data-i]").forEach(el=>{
     el.onclick=()=>reveal(+el.dataset.i);
     el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal(+el.dataset.i)}};
@@ -2878,11 +2881,18 @@ const BALL8=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32"
 const val8=()=>S.gold?16:8;
 const WRONG_PEN=3; /* chute errado custa 1 ponto (devolvido se o grupo aceitar a resposta) */
 const EIGHT_ON=false; /* palavra 8 desligada por enquanto: o código continua aqui para voltar depois */
+/* ---------- palavras-chave: a pista mais forte costuma estar no fim ou antes da vírgula ---------- */
+const KEY_FRAC=1/3;
+function keyIdx(){ const ws=S.tokens.map((t,i)=>t.word?i:-1).filter(i=>i>=0), k=new Set(); if(ws.length) k.add(ws[ws.length-1]); ws.forEach(i=>{ if(/[,;:]/.test(S.tokens[i].post)) k.add(i); }); return k; }
+function keyLocked(i){ return !!(S.keys&&S.keys.has(i)&&!S.tokens[i].open&&S.revealed<S.keyAt); }
+function keyMsg(){ const n=S.keyAt-S.revealed; return `Palavra-chave: abre com ${S.keyAt} palavras abertas (falta${n>1?"m":""} ${n})`; }
 function eightLocked(){ return S.turnsTaken<S.players.length; }
 function reveal(i){
   if(S.spinning||S.phase!=="reveal"||S.tokens[i].open) return;
   if(i===S.eightIdx&&eightLocked()){ toast("A 8 abre depois que todos jogarem uma vez"); return; }
+  if(keyLocked(i)){ sfx.click(); toast(keyMsg()); return; }
   S.tokens[i].open=true; S.revealed++; S.phase="think";
+  if(!S.keysOpen&&S.revealed>=S.keyAt){ S.keysOpen=true; S.keysJust=true; setTimeout(()=>toast("Palavras-chave liberadas 🔓"),500); }
   const ex=S.extra; if(ex){ S.extra=false; const p=S.players[S.turn]; p.fichas--; S.fichaAt=S.turnsTaken; msg(""); setTimeout(()=>sfx.coin(),90); }
   if(i===S.eightIdx) S.eightBy=S.turn;
   sfx.pop(); renderBoard(i); renderHUD(); if(!ex) startTimer(); setTimeout(()=>speak(S.tokens[i].word),140);
@@ -2935,7 +2945,7 @@ function startPick(delay=0){
 function autoPick(){
   let c=0; const opts=[]; S.tokens.forEach((t,i)=>{ if(!t.word) return; c++; if(!t.open) opts.push({i,n:c}); });
   if(!opts.length) return;
-  let pool=opts.filter(o=>o.i!==S.eightIdx); if(!pool.length) pool=opts.filter(o=>!(o.i===S.eightIdx&&eightLocked())); if(!pool.length) return;
+  let pool=opts.filter(o=>o.i!==S.eightIdx&&!keyLocked(o.i)); if(!pool.length) pool=opts.filter(o=>!(o.i===S.eightIdx&&eightLocked())); if(!pool.length) return;
   const o=pool[Math.floor(Math.random()*pool.length)];
   sfx.timeout(); toast(`Tempo! Saiu a palavra ${o.n}`); reveal(o.i);
 }
@@ -3383,6 +3393,7 @@ function revealByNum(){
   let c=0; const i=S.tokens.findIndex(t=>t.word&&++c===n);
   if(i<0){ toast(`Não existe a palavra ${n}`); return; }
   if(i===S.eightIdx&&eightLocked()&&!S.tokens[i].open){ toast("A 8 abre depois que todos jogarem uma vez"); return; }
+  if(keyLocked(i)){ toast(keyMsg()); return; }
   if(S.tokens[i].open){ toast(`A palavra ${n} já está aberta`); return; }
   reveal(i);
 }

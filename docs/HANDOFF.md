@@ -1,4 +1,4 @@
-# Revela a Oito! · Handoff
+# Entrelinhas (antes Revela a Oito)! · Handoff
 
 Documento para continuar o projeto numa conversa nova. Não contém respostas das perguntas.
 
@@ -135,3 +135,5 @@ Ideias para depois: **Modo TV / cada um no seu celular** (telão numa tela, cada
 - Testado e descartado: pontinhos com o tamanho da palavra embaixo do número (tirava o suspense).
 - Salvamento: os dados ficam só no navegador (localStorage), ainda sem banco online. Ao abrir, um teste de gravação mostra a faixa `#save-warn` se o navegador bloquear (aba anônima, navegador de app). No fim da partida, `saveMatch` confere se gravou (`res.saved`) e o final mostra "✓ Salvo no ranking…" ou "Não foi possível salvar…". `askPersist()` pede `navigator.storage.persist()`. `store.set` agora devolve true/false. Próximo passo de verdade: Supabase (ranking, salas e jogadores em qualquer aparelho).
 - Partida salva a cada pergunta (`S.matchId`, `saveProgress` no "Próxima pergunta", `upsertMatch`): se fecharem no meio, a partida já conta no ranking com o placar até ali, desde que tenha passado da metade das perguntas e alguém tenha ponto. No final o mesmo registro é atualizado (`played`/`total` no registro).
+- **Novo nome: Entrelinhas** (antes "Revela a Oito!", que perdeu o sentido sem a palavra 8). Letreiro "Entre / linhas…" (reticências rosa), título da aba, nome no celular e favicon novo (linhas de texto com uma lacuna rosa). Os dados continuam com o prefixo `revela:` (nada se perde). Repositório e endereço da Vercel podem ser renomeados depois.
+- **Palavras-chave trancadas:** a última palavra e as que vêm antes de `,` `;` `:` ficam com cadeado até 1/3 da pergunta estar aberta (`KEY_FRAC`, `keyIdx`, `keyLocked`, `S.keys`, `S.keyAt`); destrancam com animação e aviso. O sorteio dos 20 s nunca pega uma trancada. Média de 1,6 por pergunta; nenhuma pergunta trava.
