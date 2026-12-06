@@ -931,6 +931,11 @@ body.in-game .theme-fab{display:none}
 .save-ok{color:var(--ok)}
 .save-bad{color:var(--bad)}
 
+/* pausa */
+.pause-ov{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pause-sheet{text-align:center}
+.pause-sheet .ps-icon{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-ink)}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1054,6 +1059,7 @@ body.in-game .theme-fab{display:none}
       <button class="g-act" id="b-swap" title="Outra pergunta do mesmo tema, sem ver a resposta (gasta 1 das suas 2 trocas)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h11.5M11.5 3.5l3 3-3 3M17 13.5H5.5M8.5 10.5l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trocar pergunta</span><b class="g-badge" aria-hidden="true">2</b></button>
       <button class="icon-btn theme-btn" data-theme-toggle aria-label="Alternar modo claro e escuro"><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn" id="b-report" aria-label="Reportar problema nesta pergunta" title="Reportar problema nesta pergunta"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 17V3.5m0 0h8.5l-1.6 3 1.6 3H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn" id="b-pause" aria-label="Pausar o jogo" title="Pausar (P)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg></button>
       <button class="icon-btn" id="g-menu" aria-label="Menu da partida"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
   </header>
@@ -1189,6 +1195,13 @@ body.in-game .theme-fab{display:none}
   </div>
 </div></div>
 
+<div class="overlay pause-ov" id="o-pause"><div class="sheet pause-sheet" role="dialog" aria-modal="true" aria-labelledby="ps-title">
+  <div class="ps-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="40" height="40" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg></div>
+  <h2 id="ps-title">Jogo pausado</h2>
+  <p class="lede" id="ps-text">O tempo parou e a pergunta está escondida. Volte quando todo mundo estiver pronto.</p>
+  <div class="row" style="grid-template-columns:1fr"><button class="btn btn-primary btn-lg" id="ps-go">Continuar</button></div>
+</div></div>
+
 <div class="overlay" id="o-confirm"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cf-title">
   <div class="eyebrow">Ranking</div>
   <h2 id="cf-title">Zerar o ranking?</h2>
@@ -1236,12 +1249,13 @@ body.in-game .theme-fab{display:none}
     <div><span class="hi">🎯</span><b>Como pontuar</b><p>Quem acerta leva 1 ponto por palavra que ainda estava escondida. Errar a resposta custa 3 pontos.</p></div>
     <div id="help-8"><span class="hi">🎱</span><b>A palavra 8</b><p>Só abre depois que todos jogarem uma vez. Quem abre e acerta ganha +8; se errar ou passar, perde 8 e os outros ganham 8.</p></div>
     <div id="help-fichas" hidden><span class="hi">🪙</span><b>Fichas (modo Rápido)</b><p>Cada jogador tem fichas para a partida toda. Depois de abrir sua palavra, gaste 1 ficha para abrir mais uma (só 1 por vez).</p></div>
-    <div><span class="hi">🔒</span><b>Palavras-chave</b><p>A última palavra e as que vêm antes de vírgula ficam trancadas até 1/3 da pergunta estar aberta.</p></div>
+    <div><span class="hi">🔒</span><b>Palavras-chave</b><p>A última palavra e as que vêm antes de vírgula ficam trancadas até cada jogador ter jogado 3 vezes na pergunta.</p></div>
     <div><span class="hi">🙋</span><b>Eu sei!</b><p>Uma vez por partida, antes de quem está na vez responder: acertou leva metade dos pontos; errou perde 8.</p></div>
     <div><span class="hi">★</span><b>Pergunta de ouro</b><p>A última pergunta da partida vale o dobro.</p></div>
     <div><span class="hi">💡</span><b>Dica</b><p>Uma por jogador na partida, como na forca: escolha uma consoante (pediu, tem que escolher). Se a resposta tiver, ela aparece no lugar dela para todos; se não tiver, fica marcada em vermelho.</p></div>
     <div><span class="hi">🔄</span><b>Trocas</b><p>Cada jogador tem 2 trocas na partida, para usar na sua vez: Novo tema ou Trocar pergunta. A vez continua com quem trocou.</p></div>
     <div><span class="hi">⏳</span><b>Escolher a palavra</b><p>Na sua vez, você tem 20 segundos para escolher uma palavra. Se não escolher, abre uma aleatória e começa o tempo de responder.</p></div>
+    <div><span class="hi">⏸️</span><b>Pausa</b><p>O botão de pausa no topo (ou a tecla P) para o tempo e esconde a pergunta. Trocar de aba ou bloquear o celular também pausa.</p></div>
     <div><span class="hi">⌨️</span><b>Atalhos</b><p>No teclado, digite o número da palavra e ela abre.</p></div>
   </div>
   <div class="row" style="grid-template-columns:1fr"><button class="btn btn-primary" id="help-close">Voltar ao jogo</button></div>
@@ -1252,6 +1266,7 @@ body.in-game .theme-fab{display:none}
   <div class="menu-list">
     <button class="btn btn-ghost only-mobile" id="m-report">Reportar problema nesta pergunta</button>
     <button class="btn btn-ghost only-mobile" id="m-mode" data-theme-toggle>Modo claro/escuro</button>
+    <button class="btn btn-ghost" id="m-pause">Pausar o jogo</button>
     <button class="btn btn-ghost" id="m-end">Encerrar e ver placar</button>
     <button class="btn btn-ghost" id="m-help">Como jogar</button>
     <button class="btn btn-primary" id="m-close">Continuar jogando</button>
@@ -2538,7 +2553,7 @@ function loadQuestion(){
   S.wordCount=S.tokens.filter(t=>t.word).length;
   { let c=0; S.eightIdx=(S.fast||!EIGHT_ON)?-1:S.tokens.findIndex(t=>t.word&&++c===8); }
   S.extra=false; S.fichaAt=null;
-  S.keys=keyIdx(); S.keyAt=Math.min(Math.ceil(S.wordCount*KEY_FRAC),S.wordCount-S.keys.size); S.keysOpen=S.keyAt<=0; S.keysJust=false;
+  S.keys=keyIdx(); S.keysOpen=!S.keys.size; S.keysJust=false;
   S.revealed=0; S.attempts=[]; S.retried=false; S.hintLetters=new Set(); S.hintTried=new Set(); S.hintPick=null; S.hintNew=null; $("hint-box").hidden=true;
   S.turnsTaken=0; S.eightBy=null; S.eightBonus=0; S.winPts=null; S.winTag="";
   closeO("o-result"); $("s-game").classList.remove("show-result");
@@ -2882,17 +2897,21 @@ const val8=()=>S.gold?16:8;
 const WRONG_PEN=3; /* chute errado custa 1 ponto (devolvido se o grupo aceitar a resposta) */
 const EIGHT_ON=false; /* palavra 8 desligada por enquanto: o código continua aqui para voltar depois */
 /* ---------- palavras-chave: a pista mais forte costuma estar no fim ou antes da vírgula ---------- */
-const KEY_FRAC=1/3;
+const KEY_ROUNDS=3; /* trancadas até cada jogador ter jogado 3 vezes nesta pergunta */
 function keyIdx(){ const ws=S.tokens.map((t,i)=>t.word?i:-1).filter(i=>i>=0), k=new Set(); if(ws.length) k.add(ws[ws.length-1]); ws.forEach(i=>{ if(/[,;:]/.test(S.tokens[i].post)) k.add(i); }); return k; }
-function keyLocked(i){ return !!(S.keys&&S.keys.has(i)&&!S.tokens[i].open&&S.revealed<S.keyAt); }
-function keyMsg(){ const n=S.keyAt-S.revealed; return `Palavra-chave: abre com ${S.keyAt} palavras abertas (falta${n>1?"m":""} ${n})`; }
+function keysClosed(){ if(S.keysOpen) return false;
+  if(S.turnsTaken>=KEY_ROUNDS*S.players.length) return false;
+  return S.tokens.some((t,i)=>t.word&&!t.open&&!S.keys.has(i)); /* sem palavra livre sobrando, destranca para não travar */ }
+function keyLocked(i){ return !!(S.keys&&S.keys.has(i)&&!S.tokens[i].open&&keysClosed()); }
+function checkKeys(){ if(!S.keysOpen&&!keysClosed()){ S.keysOpen=true; S.keysJust=true; setTimeout(()=>toast("Palavras-chave liberadas 🔓"),500); } }
+function keyMsg(){ const n=KEY_ROUNDS*S.players.length-S.turnsTaken; return `Palavra-chave: abre depois da ${KEY_ROUNDS}ª vez de cada um (falta${n>1?"m":""} ${n} ${n>1?"vezes":"vez"})`; }
 function eightLocked(){ return S.turnsTaken<S.players.length; }
 function reveal(i){
   if(S.spinning||S.phase!=="reveal"||S.tokens[i].open) return;
   if(i===S.eightIdx&&eightLocked()){ toast("A 8 abre depois que todos jogarem uma vez"); return; }
   if(keyLocked(i)){ sfx.click(); toast(keyMsg()); return; }
   S.tokens[i].open=true; S.revealed++; S.phase="think";
-  if(!S.keysOpen&&S.revealed>=S.keyAt){ S.keysOpen=true; S.keysJust=true; setTimeout(()=>toast("Palavras-chave liberadas 🔓"),500); }
+  checkKeys();
   const ex=S.extra; if(ex){ S.extra=false; const p=S.players[S.turn]; p.fichas--; S.fichaAt=S.turnsTaken; msg(""); setTimeout(()=>sfx.coin(),90); }
   if(i===S.eightIdx) S.eightBy=S.turn;
   sfx.pop(); renderBoard(i); renderHUD(); if(!ex) startTimer(); setTimeout(()=>speak(S.tokens[i].word),140);
@@ -3117,6 +3136,7 @@ function nextTurn(ev){
   S.pendingEv=ev?{type:ev,name:S.players[S.turn].name}:null;
   const wasLocked=eightLocked(); S.turnsTaken++; S.eightBy=null;
   if(wasLocked&&!eightLocked()&&S.eightIdx>=0&&!S.tokens[S.eightIdx].open) S.unlockNow=true;
+  checkKeys();
   S.turn=(S.turn+1)%S.players.length; S.phase="reveal"; S.extra=false;
   renderBoard(); renderHUD(); startPick(700);
 }
@@ -3354,6 +3374,30 @@ $("b-ficha").onclick=()=>{
   if(S.extra){ S.extra=false; S.phase="think"; sfx.click(); renderBoard(); renderHUD(); msg(""); return; }
   S.extra=true; S.phase="reveal"; sfx.click(); renderBoard(); renderHUD(); msg("Ficha na mesa: toque em mais uma palavra","near");
 };
+
+/* ---------- pausa: para o tempo e esconde o telão (banheiro, telefone…) ---------- */
+function canPause(){ return $("s-game").classList.contains("on")&&!S.paused&&(S.phase==="reveal"||S.phase==="think"||S.phase==="wait")&&!document.querySelector(".overlay.on"); }
+function pauseGame(){
+  if(!canPause()) return;
+  S.paused=true; S.pausedAt=Date.now(); S.pauseLeft=S.tick?Math.max(0,S.deadline-Date.now()):null; stopTimer(); clearTimeout(S.pickT);
+  if(REC) micStop(true); sfx.click(); openO("o-pause"); setTimeout(()=>$("ps-go").focus(),60);
+}
+function resumeGame(){
+  if(!S.paused) return; S.paused=false; closeO("o-pause"); sfx.click();
+  if(S.t0&&S.pausedAt) S.t0+=Date.now()-S.pausedAt; /* tempo de pausa não conta na duração da partida */
+  if(S.pauseLeft!=null&&canResume()){ S.deadline=Date.now()+S.pauseLeft; S.tick=setInterval(updTimer,200); updTimer(); }
+  else if(S.phase==="reveal"&&!S.extra) startPick(400);
+  S.pauseLeft=null; renderHUD();
+}
+$("b-pause").onclick=pauseGame;
+$("m-pause").onclick=()=>{ closeO("o-menu"); pauseGame(); };
+$("ps-go").onclick=resumeGame;
+document.addEventListener("keydown",e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(S.paused&&(e.key==="Enter"||e.key===" "||e.key==="Escape"||e.key.toLowerCase()==="p")){ e.preventDefault(); resumeGame(); return; }
+  if(!S.paused&&e.key.toLowerCase()==="p"&&canPause()){ e.preventDefault(); pauseGame(); }
+});
+document.addEventListener("visibilitychange",()=>{ if(document.hidden&&canPause()&&S.phase!=="wait") pauseGame(); });
 
 /* ================= FINAL ================= */
 function finish(){
