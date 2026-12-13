@@ -1035,6 +1035,7 @@ body.in-game .theme-fab{display:none}
         <div class="field"><span class="field-label">Tempo para responder</span><div class="seg" id="seg-time"></div></div>
         <div class="field"><span class="field-label">Perguntas jogadas</span><div class="reset-row"><span class="reset-sum" id="played-sum">0 de 0</span><button class="btn btn-ghost" id="reset-used">Zerar e começar de novo</button></div><span class="level-note">As já jogadas não voltam até acabar o tema. Zerar faz todas valerem de novo.</span></div>
         <div class="toggle-row"><span><span class="t-main">Roleta antes da pergunta</span><span class="t-sub">Sorteio do tema e estrelas de dificuldade</span></span><button class="switch" id="sw-spin" role="switch" aria-checked="true" aria-label="Roleta antes da pergunta"></button></div>
+        <div class="toggle-row"><span><span class="t-main">Palavras-chave trancadas</span><span class="t-sub">A última palavra e as antes de vírgula abrem na 3ª vez de cada um</span></span><button class="switch" id="sw-keys" role="switch" aria-checked="true" aria-label="Palavras-chave trancadas"></button></div>
         <div class="toggle-row" id="row-hints"><span><span class="t-main">Jogar com dicas</span><span class="t-sub" id="hints-sub">Uma por jogador na partida</span></span><button class="switch" id="sw-hints" role="switch" aria-checked="true" aria-label="Jogar com dicas"></button></div>
         <div class="toggle-row"><span class="t-main">Som e vibração</span><button class="switch" id="sw-sound" role="switch" aria-checked="true" aria-label="Som e vibração"></button></div>
         <div class="toggle-row" id="row-narrate"><span><span class="t-main">Narração</span><span class="t-sub">Lê em voz alta a palavra revelada</span></span><button class="switch" id="sw-narrate" role="switch" aria-checked="true" aria-label="Narração"></button></div>
@@ -1249,8 +1250,8 @@ body.in-game .theme-fab{display:none}
     <div><span class="hi">🎯</span><b>Como pontuar</b><p>Quem acerta leva 1 ponto por palavra que ainda estava escondida. Errar a resposta custa 3 pontos.</p></div>
     <div id="help-8"><span class="hi">🎱</span><b>A palavra 8</b><p>Só abre depois que todos jogarem uma vez. Quem abre e acerta ganha +8; se errar ou passar, perde 8 e os outros ganham 8.</p></div>
     <div id="help-fichas" hidden><span class="hi">🪙</span><b>Fichas (modo Rápido)</b><p>Cada jogador tem fichas para a partida toda. Depois de abrir sua palavra, gaste 1 ficha para abrir mais uma (só 1 por vez).</p></div>
-    <div><span class="hi">🔒</span><b>Palavras-chave</b><p>A última palavra e as que vêm antes de vírgula ficam trancadas até cada jogador ter jogado 3 vezes na pergunta.</p></div>
-    <div><span class="hi">🙋</span><b>Eu sei!</b><p>Uma vez por partida, antes de quem está na vez responder: acertou leva metade dos pontos; errou perde 8.</p></div>
+    <div id="help-keys"><span class="hi">🔒</span><b>Palavras-chave</b><p>A última palavra e as que vêm antes de vírgula ficam trancadas até cada jogador ter jogado 3 vezes na pergunta.</p></div>
+    <div><span class="hi">🙋</span><b>Eu sei!</b><p>Uma vez por partida, antes de quem está na vez responder: acertou leva os pontos da pergunta + 8; errou perde 8.</p></div>
     <div><span class="hi">★</span><b>Pergunta de ouro</b><p>A última pergunta da partida vale o dobro.</p></div>
     <div><span class="hi">💡</span><b>Dica</b><p>Uma por jogador na partida, como na forca: escolha uma consoante (pediu, tem que escolher). Se a resposta tiver, ela aparece no lugar dela para todos; se não tiver, fica marcada em vermelho.</p></div>
     <div><span class="hi">🔄</span><b>Trocas</b><p>Cada jogador tem 2 trocas na partida, para usar na sua vez: Novo tema ou Trocar pergunta. A vez continua com quem trocou.</p></div>
@@ -2091,6 +2092,7 @@ const S = {
   themes: new Set(store.get("themes",["gerais","princesas","herois"])),
   random: store.get("random",false),
   hints: store.get("hints",true),
+  keysOn: store.get("keys",true),
   spin: store.get("spin",true),
   level: store.get("level","normal"),
   fast: store.get("fast",false),
@@ -2458,6 +2460,7 @@ function renderThemes(){
   $("sw-sound").setAttribute("aria-checked",S.sound);
   $("sw-narrate").setAttribute("aria-checked",S.narrate); $("sw-narrate").disabled=!S.sound;
   $("sw-hints").setAttribute("aria-checked",S.hints);
+  $("sw-keys").setAttribute("aria-checked",S.keysOn);
   $("sw-spin").setAttribute("aria-checked",S.spin);
   syncLevel(); syncMode();
   syncStart();
@@ -2477,6 +2480,7 @@ function syncStart(){ const ok=S.random||S.themes.size>0; $("start").disabled=!o
 $("sw-sound").onclick=()=>{S.sound=!S.sound;store.set("sound",S.sound);$("sw-sound").setAttribute("aria-checked",S.sound);$("sw-narrate").disabled=!S.sound;sfx.click()};
 $("sw-narrate").onclick=()=>{S.narrate=!S.narrate;store.set("narrate",S.narrate);$("sw-narrate").setAttribute("aria-checked",S.narrate);sfx.click();if(S.narrate) speak("palavra");};
 $("sw-spin").onclick=()=>{S.spin=!S.spin;store.set("spin",S.spin);$("sw-spin").setAttribute("aria-checked",S.spin);sfx.click()};
+$("sw-keys").onclick=()=>{S.keysOn=!S.keysOn;store.set("keys",S.keysOn);$("sw-keys").setAttribute("aria-checked",S.keysOn);sfx.click()};
 $("sw-hints").onclick=()=>{S.hints=!S.hints;store.set("hints",S.hints);$("sw-hints").setAttribute("aria-checked",S.hints);sfx.click()};
 /* ---------- nível: no Difícil não há dicas e o tema fica secreto ---------- */
 const hard=()=>S.level==="dificil";
@@ -2553,7 +2557,7 @@ function loadQuestion(){
   S.wordCount=S.tokens.filter(t=>t.word).length;
   { let c=0; S.eightIdx=(S.fast||!EIGHT_ON)?-1:S.tokens.findIndex(t=>t.word&&++c===8); }
   S.extra=false; S.fichaAt=null;
-  S.keys=keyIdx(); S.keysOpen=!S.keys.size; S.keysJust=false;
+  S.keys=S.keysOn?keyIdx():new Set(); S.keysOpen=!S.keys.size; S.keysJust=false;
   S.revealed=0; S.attempts=[]; S.retried=false; S.hintLetters=new Set(); S.hintTried=new Set(); S.hintPick=null; S.hintNew=null; $("hint-box").hidden=true;
   S.turnsTaken=0; S.eightBy=null; S.eightBonus=0; S.winPts=null; S.winTag="";
   closeO("o-result"); $("s-game").classList.remove("show-result");
@@ -2639,12 +2643,13 @@ function renderHUD(){
 /* ================= EU SEI! (fora da vez, 1 por partida) ================= */
 const OOS_SEC=20;
 function canOOS(i){ const p=S.players[i]; return p&&p.oos&&!S.spinning&&i!==S.turn&&(S.phase==="reveal"||S.phase==="think"); }
-function oosWin(){ return Math.ceil(worth()/2); }
+const OOS_BONUS=8;
+function oosWin(){ return worth()+OOS_BONUS; } /* palavras ainda escondidas + 8 de bônus por arriscar fora da vez */
 function openOOS(i){
   if(!canOOS(i)||document.querySelector(".overlay.on")) return;
   if(S.tick){ S.pausedLeft=Math.max(0,S.deadline-Date.now()); stopTimer(); } else S.pausedLeft=null;
   const p=S.players[i]; S.oos={i,retried:false,left:OOS_SEC};
-  $("oos-title").textContent=`${p.emoji} ${p.name} sabe!`; $("oos-win").textContent=`+${oosWin()}`;
+  $("oos-title").textContent=`${p.emoji} ${p.name} sabe!`; $("oos-win").textContent=`+${oosWin()}`; $("oos-win").title=`${worth()} da pergunta + ${OOS_BONUS} do Eu sei!`;
   const inp=$("oos-input"); inp.value=""; inp.classList.remove("wrong"); inp.readOnly=false; $("oos-send").disabled=false; $("oos-cancel").disabled=false;
   $("oos-msg").textContent=""; $("oos-msg").className="";
   sfx.hint(); openO("o-oos"); setTimeout(()=>inp.focus(),60);
@@ -3189,7 +3194,7 @@ $("r-next").onclick=()=>{ closeO("o-result"); $("s-game").classList.remove("show
 $("g-menu").onclick=()=>openO("o-menu");
 $("m-close").onclick=()=>closeO("o-menu");
 $("o-menu").onclick=e=>{if(e.target.id==="o-menu")closeO("o-menu")};
-$("m-help").onclick=()=>{ $("help-8").hidden=!!S.fast||!EIGHT_ON; $("help-fichas").hidden=!S.fast; closeO("o-menu"); if(S.tick){ S.pausedLeft=Math.max(0,S.deadline-Date.now()); stopTimer(); } else S.pausedLeft=null; openO("o-help"); };
+$("m-help").onclick=()=>{ $("help-keys").hidden=!S.keysOn; $("help-8").hidden=!!S.fast||!EIGHT_ON; $("help-fichas").hidden=!S.fast; closeO("o-menu"); if(S.tick){ S.pausedLeft=Math.max(0,S.deadline-Date.now()); stopTimer(); } else S.pausedLeft=null; openO("o-help"); };
 function closeHelp(){ closeO("o-help"); if(S.pausedLeft!=null&&canResume()){ S.deadline=Date.now()+S.pausedLeft; S.tick=setInterval(updTimer,200); updTimer(); } S.pausedLeft=null; }
 $("help-close").onclick=closeHelp;
 $("o-help").onclick=e=>{ if(e.target.id==="o-help") closeHelp(); };
